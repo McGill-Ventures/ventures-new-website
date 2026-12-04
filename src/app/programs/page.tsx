@@ -9,6 +9,7 @@ import { DealFlow } from "@/components/programs/DealFlow";
 import { ProgramBoard } from "@/components/programs/ProgramBoard";
 import { Reveal, SplitText, Starfield } from "@/components/motion";
 import graphiteVenturesLogo from "@/app/sponsors/graphite_ventures.png";
+import amplitudeLogo from "@/app/sponsors/amplitude_ventures.svg";
 
 export const metadata: Metadata = {
   title: "Programs | McGill Ventures",
@@ -135,6 +136,7 @@ const PROGRAMS: Program[] = [
       "Open to every discipline, from undergrad to PhD",
       "Ongoing mentorship and access to incubators, accelerators and investors",
     ],
+    sponsor: { name: "Amplitude Ventures", href: "https://amplitudevc.com/en", logo: amplitudeLogo },
     curriculum: {
       summary: "Workshop series and deliverables",
       groups: [

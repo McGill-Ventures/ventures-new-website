@@ -11,6 +11,7 @@ import bdcLogo from "./bdc.png";
 import eyLogo from "./ey.png";
 import deloitteLogo from "./Deloitte-Black-Logo.png";
 import oslerLogo from "./osler.png";
+import amplitudeLogo from "./amplitude_ventures.svg";
 import investissementQuebecLogo from "./investissement_quebec.png";
 import nationgraphLogo from "./nationgraph.png";
 import generalMagicLogo from "./general_magic.png";
@@ -64,6 +65,7 @@ const SPONSORS: Logo[] = [
   { src: bdcLogo, alt: "BDC", href: "https://www.bdc.ca" },
   { src: eyLogo, alt: "EY", href: "https://www.ey.com" },
   { src: oslerLogo, alt: "Osler", href: "https://www.osler.com" },
+  { src: amplitudeLogo, alt: "Amplitude Ventures", href: "https://amplitudevc.com/en" },
 ];
 
 const PARTNERS: Logo[] = [
@@ -241,7 +243,7 @@ export default function Sponsors() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Reveal>
-            <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {SPONSORS.map((logo, i) => (
                 <Reveal as="li" key={logo.alt} delay={120 + i * 100}>
                   <SponsorCard logo={logo} />
