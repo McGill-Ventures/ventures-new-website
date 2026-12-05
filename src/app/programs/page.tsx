@@ -10,6 +10,7 @@ import { ProgramBoard } from "@/components/programs/ProgramBoard";
 import { Reveal, SplitText, Starfield } from "@/components/motion";
 import graphiteVenturesLogo from "@/app/sponsors/graphite_ventures.png";
 import amplitudeLogo from "@/app/sponsors/amplitude_ventures.svg";
+import deloitteLogo from "@/app/sponsors/deloitte_white.svg";
 
 export const metadata: Metadata = {
   title: "Programs | McGill Ventures",
@@ -41,7 +42,8 @@ export interface Program {
   seats?: string;
   where?: string;
   features: string[];
-  sponsor?: { name: string; href: string; logo: StaticImageData };
+  /** Set `light` when the logo is already white, so it skips the invert. */
+  sponsors?: { name: string; href: string; logo: StaticImageData; light?: boolean }[];
   curriculum?: {
     summary: string;
     groups: { title: string; items: CurriculumItem[] }[];
@@ -79,7 +81,7 @@ const PROGRAMS: Program[] = [
       "Mentorship from experienced VCs",
       "Networking events with startup founders and investors",
     ],
-    sponsor: { name: "Graphite Ventures", href: "https://graphitevc.com/", logo: graphiteVenturesLogo },
+    sponsors: [{ name: "Graphite Ventures", href: "https://graphitevc.com/", logo: graphiteVenturesLogo }],
     curriculum: {
       summary: "Weekly modules and deliverables",
       groups: [
@@ -136,7 +138,10 @@ const PROGRAMS: Program[] = [
       "Open to every discipline, from undergrad to PhD",
       "Ongoing mentorship and access to incubators, accelerators and investors",
     ],
-    sponsor: { name: "Amplitude Ventures", href: "https://amplitudevc.com/en", logo: amplitudeLogo },
+    sponsors: [
+      { name: "Deloitte", href: "https://www.deloitte.com", logo: deloitteLogo, light: true },
+      { name: "Amplitude Ventures", href: "https://amplitudevc.com/en", logo: amplitudeLogo },
+    ],
     curriculum: {
       summary: "Workshop series and deliverables",
       groups: [
