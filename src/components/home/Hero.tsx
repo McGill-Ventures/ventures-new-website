@@ -15,13 +15,13 @@ export function Hero() {
       <div className="sticky top-0 h-[100lvh] overflow-hidden">
         <div className="hero-push absolute inset-0">
           <Image
-            src="/events/demo_day_2026/dd26_10.webp"
-            alt="Investors on the panel at Demo Day 2026, seen from the audience"
+            src="/home/mcgill_campus_aerial.webp"
+            alt="McGill's downtown campus and the Montreal skyline at dawn, seen from above"
             fill
             priority
-            // A portrait screen crops this 3:2 photo to fill its height, so it shows 150vh wide.
-            sizes={at2x("(max-aspect-ratio: 3/2) 150vh, 100vw")}
-            className="object-cover object-[50%_25%]"
+            // A portrait screen crops this 4:3 photo to fill its height, so it shows 133vh wide.
+            sizes={at2x("(max-aspect-ratio: 4/3) 134vh, 100vw")}
+            className="object-cover object-[50%_20%]"
           />
         </div>
         <div
