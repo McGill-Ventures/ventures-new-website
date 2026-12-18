@@ -233,7 +233,7 @@ const PROGRAMS: Program[] = [
       "Financial modelling for early and late-stage companies",
       "Investment memo and term sheet deliverables",
     ],
-    links: [{ label: "Visit the fund", href: "/fund" }],
+    links: [],
     compact: true,
   },
 ];

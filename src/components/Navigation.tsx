@@ -13,7 +13,6 @@ type NavLink = { href: string; label: string };
 const SITE_LINKS: NavLink[] = [
   { href: "/about", label: "About Us" },
   { href: "/programs", label: "Our Programs" },
-  { href: "/fund", label: "Fund" },
   { href: "/events", label: "Events" },
 ];
 

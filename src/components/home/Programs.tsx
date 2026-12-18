@@ -19,7 +19,7 @@ const PROGRAMS = [
   {
     name: "McGill Venture Fund",
     description: "Source, diligence and model real startups as an analyst on the student-run fund.",
-    href: "/fund",
+    href: "/programs#fund",
     external: false,
     photo: "/events/scarlet_pitch_2026/sp26_02.jpg",
     position: "50% 35%",
