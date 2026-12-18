@@ -21,7 +21,6 @@ const LINK_ACTIVE: React.CSSProperties = {
 
 const NAV_LINKS = [
   { href: "/growth-studio/startups", label: "How we help founders", key: "startups" },
-  { href: "/growth-studio/funding", label: "Funding tool", key: "funding" },
   { href: "/growth-studio/team", label: "Our team", key: "team" },
   { href: "/growth-studio/partners", label: "Partner with us", key: "partners" },
   { href: "/growth-studio/careers", label: "Careers", key: "careers" },

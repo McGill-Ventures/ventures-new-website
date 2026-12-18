@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  async redirects() {
+    return ["/growth-studio/funding", "/growth-studio/funding/match", "/growth-studio/funding/partners"].map(
+      (source) => ({ source, destination: "/growth-studio", permanent: false }),
+    );
+  },
   // PostHog analytics go through our own domain so ad blockers don't drop them.
   async rewrites() {
     return [
