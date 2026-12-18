@@ -114,26 +114,6 @@ export const TEAMS: Team[] = [
     ],
   },
   {
-    id: "fund",
-    name: "Ventures Fund",
-    groups: [
-      {
-        members: [
-          { name: "Alexandre Comtois", role: "Fund Manager", image: "/headshots/team/alexandre_comtois.jpg", linkedinUrl: "https://www.linkedin.com/in/alexandre-comtois/" },
-          { name: "Urfaan Sadid", role: "Fund Manager", image: "/headshots/team/urfaan_sadid.jpg", linkedinUrl: "https://www.linkedin.com/in/urfaan-sadid/" },
-          { name: "Oscar Ham", role: "Fund Manager", image: "/headshots/team/oscar_ham.jpg", linkedinUrl: "https://www.linkedin.com/in/oscarham/" },
-          { name: "Noah Vaillancourt", role: "Principal", image: "/headshots/team/noah_vaillancourt.jpg", linkedinUrl: "https://www.linkedin.com/in/noahvaillancourt/" },
-          { name: "Yueran Lu", role: "Analyst", image: "/headshots/team/yueran_lu.jpg", linkedinUrl: "https://www.linkedin.com/in/yueranlu05/" },
-          { name: "Jaden Lee", role: "Analyst", image: "/headshots/team/jaden_lee.jpg", linkedinUrl: "https://www.linkedin.com/in/jaden-tklee/" },
-          { name: "Guillaume Bouramia", role: "Analyst", image: "/headshots/team/guillaume_bouramia.jpg", linkedinUrl: "https://www.linkedin.com/in/guillaume-bouramia/" },
-          { name: "Nicholas Mandalenakis", role: "Analyst", image: "/headshots/team/nicholas_mandalenakis.jpg", linkedinUrl: "https://www.linkedin.com/in/nicholas-mandalenakis-989a2a2b9/" },
-          { name: "Clive Raza", role: "Analyst", image: "/headshots/team/clive_raza.jpg", linkedinUrl: "https://www.linkedin.com/in/clive-raza/" },
-          { name: "Theodore Popa", role: "Analyst", image: "/headshots/team/theodore_popa.jpg", linkedinUrl: "https://www.linkedin.com/in/theodore-popa-124a95348" },
-        ],
-      },
-    ],
-  },
-  {
     id: "growth-studio",
     name: "Growth Studio",
     groups: [

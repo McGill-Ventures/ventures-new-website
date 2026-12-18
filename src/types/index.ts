@@ -20,7 +20,7 @@ export interface TeamGroup {
 }
 
 export interface Team {
-  /** Also the section's anchor, e.g. `/team#fund`. */
+  /** Also the section's anchor, e.g. `/team#analysts`. */
   id: string;
   name: string;
   intro?: string;
