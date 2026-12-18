@@ -12,7 +12,7 @@ const sources = readdirSync("src", { recursive: true, withFileTypes: true })
   .map((f) => join(f.parentPath, f.name));
 
 test("the programs page declares its program ids", () => {
-  assert.deepEqual(ids, ["analyst", "htil", "growth-studio", "fund"]);
+  assert.deepEqual(ids, ["analyst", "htil", "growth-studio"]);
 });
 
 test("every /programs#anchor on the site matches a program", () => {

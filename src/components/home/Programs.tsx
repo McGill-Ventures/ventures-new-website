@@ -17,14 +17,6 @@ const PROGRAMS = [
     position: "50% 70%",
   },
   {
-    name: "McGill Venture Fund",
-    description: "Source, diligence and model real startups as an analyst on the student-run fund.",
-    href: "/programs#fund",
-    external: false,
-    photo: "/events/scarlet_pitch_2026/sp26_02.jpg",
-    position: "50% 35%",
-  },
-  {
     name: "Growth Studio",
     description: "Consult for early-stage startups on go-to-market and fundraising, side by side with their founders.",
     href: "/growth-studio",
@@ -106,7 +98,7 @@ function Panels() {
                   </div>
                   <div
                     className={cn(
-                      "col-start-1 row-start-1 w-[min(28rem,calc((100vw-15rem)*0.4-2.5rem))] transition-opacity duration-300 motion-reduce:transition-none",
+                      "col-start-1 row-start-1 w-[min(28rem,calc((100vw-14.25rem)*0.48-2.5rem))] transition-opacity duration-300 motion-reduce:transition-none",
                       open ? "opacity-100 delay-200" : "opacity-0",
                     )}
                   >
@@ -118,7 +110,7 @@ function Panels() {
                 </div>
                 <div
                   className={cn(
-                    "grid w-[min(28rem,calc((100vw-15rem)*0.4-2.5rem))] transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none",
+                    "grid w-[min(28rem,calc((100vw-14.25rem)*0.48-2.5rem))] transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none",
                     open ? "grid-rows-[1fr] opacity-100 delay-200" : "grid-rows-[0fr] opacity-0",
                   )}
                 >

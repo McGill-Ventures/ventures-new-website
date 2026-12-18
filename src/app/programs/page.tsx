@@ -3,7 +3,6 @@ import type { StaticImageData } from "next/image";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Chapter } from "@/components/programs/Chapter";
-import { CompactChapter } from "@/components/programs/CompactChapter";
 import { Cta } from "@/components/programs/Cta";
 import { DealFlow } from "@/components/programs/DealFlow";
 import { ProgramBoard } from "@/components/programs/ProgramBoard";
@@ -57,8 +56,6 @@ export interface Program {
   };
   /** The first renders as the solid button. */
   links: { label: string; href?: string; disabled?: boolean }[];
-  /** Runs its own site, so its chapter stays short and points there. */
-  compact?: boolean;
 }
 
 const PROGRAMS: Program[] = [
@@ -212,29 +209,6 @@ const PROGRAMS: Program[] = [
         href: "https://docs.google.com/forms/d/e/1FAIpQLSfNMLYY5THSx6F1WPXlK11zS2q7JiSHNCRekzMAEEbHZl54rQ/viewform",
       },
     ],
-    compact: true,
-  },
-  {
-    id: "fund",
-    name: "Fund Program",
-    closed: true,
-    description:
-      "McGill Ventures' student-run fund. Analysts learn deal sourcing, due diligence, financial modelling, and investment structuring while evaluating real startups.",
-    photo: {
-      src: "/events/scarlet_pitch_2026/sp26_02.jpg",
-      alt: "The crowd at Scarlet Pitch 2026",
-      position: "50% 35%",
-    },
-    length: "10 weeks",
-    hours: "4-6 hours",
-    features: [
-      "10-week curriculum covering the full VC investment process",
-      "Real deal sourcing and due diligence on live startups",
-      "Financial modelling for early and late-stage companies",
-      "Investment memo and term sheet deliverables",
-    ],
-    links: [],
-    compact: true,
   },
 ];
 
@@ -291,17 +265,9 @@ export default function Programs() {
         </section>
 
         <div className="flex flex-col gap-32 pb-32 lg:gap-44 lg:pb-44">
-          {PROGRAMS.filter((p) => !p.compact).map((program) => (
+          {PROGRAMS.map((program) => (
             <Chapter key={program.id} program={program} />
           ))}
-
-          <div className="px-6 md:px-12 lg:px-24">
-            <div className="mx-auto grid max-w-7xl gap-32 lg:grid-cols-2 lg:gap-12">
-              {PROGRAMS.filter((p) => p.compact).map((program) => (
-                <CompactChapter key={program.id} program={program} />
-              ))}
-            </div>
-          </div>
         </div>
 
         <section
