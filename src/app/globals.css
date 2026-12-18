@@ -345,6 +345,81 @@ a[href],
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.42'/></svg>");
 }
 
+.footer-sky {
+  position: relative;
+  --horizon-width: 130%;
+  --horizon-core-width: 55%;
+  background-image:
+    radial-gradient(var(--horizon-core-width) 9.5rem at 50% 100%, color-mix(in oklab, var(--color-purple-200) 34%, transparent), transparent),
+    radial-gradient(var(--horizon-width) 34rem at 50% 100%, color-mix(in oklab, var(--color-purple-500) 55%, transparent), color-mix(in oklab, var(--color-purple-700) 38%, transparent) 34%, color-mix(in oklab, var(--color-purple-900) 22%, transparent) 60%, transparent 82%),
+    linear-gradient(to bottom, #000, var(--color-purple-950));
+}
+
+@media (max-width: 767px) {
+  .footer-sky {
+    --horizon-width: 56rem;
+    --horizon-core-width: 24rem;
+  }
+}
+
+.footer-sky::before,
+.footer-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 75%);
+}
+
+.footer-sky::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='547' height='547'><circle cx='340' cy='404' r='3' fill='white' opacity='.1'/><circle cx='340' cy='404' r='1.3' fill='white' opacity='.95'/><circle cx='433' cy='512' r='3' fill='white' opacity='.1'/><circle cx='433' cy='512' r='1.3' fill='white' opacity='.95'/><circle cx='403' cy='501' r='3' fill='white' opacity='.1'/><circle cx='403' cy='501' r='1.3' fill='white' opacity='.95'/><circle cx='20' cy='255' r='0.6' fill='white' opacity='0.59'/><circle cx='490' cy='65' r='0.75' fill='white' opacity='0.69'/><circle cx='209' cy='59' r='0.6' fill='white' opacity='0.31'/><circle cx='121' cy='155' r='0.75' fill='white' opacity='0.37'/><circle cx='434' cy='79' r='0.9' fill='white' opacity='0.50'/><circle cx='75' cy='528' r='0.6' fill='white' opacity='0.39'/><circle cx='120' cy='534' r='0.6' fill='white' opacity='0.43'/><circle cx='522' cy='295' r='0.9' fill='white' opacity='0.58'/><circle cx='102' cy='526' r='0.6' fill='white' opacity='0.73'/><circle cx='486' cy='165' r='0.75' fill='white' opacity='0.49'/><circle cx='508' cy='146' r='0.75' fill='white' opacity='0.44'/><circle cx='329' cy='6' r='0.9' fill='white' opacity='0.62'/><circle cx='40' cy='196' r='0.75' fill='white' opacity='0.52'/><circle cx='174' cy='263' r='0.9' fill='white' opacity='0.38'/><circle cx='142' cy='510' r='0.9' fill='white' opacity='0.46'/><circle cx='222' cy='300' r='0.75' fill='white' opacity='0.46'/><circle cx='316' cy='9' r='0.6' fill='white' opacity='0.62'/><circle cx='340' cy='518' r='0.6' fill='white' opacity='0.64'/><circle cx='505' cy='512' r='0.75' fill='white' opacity='0.53'/><circle cx='485' cy='139' r='0.75' fill='white' opacity='0.35'/><circle cx='407' cy='434' r='0.75' fill='white' opacity='0.32'/><circle cx='514' cy='53' r='0.75' fill='white' opacity='0.53'/><circle cx='199' cy='84' r='0.75' fill='white' opacity='0.72'/><circle cx='298' cy='172' r='0.75' fill='white' opacity='0.44'/><circle cx='435' cy='342' r='0.9' fill='white' opacity='0.61'/><circle cx='541' cy='91' r='0.6' fill='white' opacity='0.34'/><circle cx='328' cy='502' r='0.6' fill='white' opacity='0.41'/><circle cx='324' cy='449' r='0.75' fill='white' opacity='0.59'/><circle cx='82' cy='532' r='0.9' fill='white' opacity='0.31'/><circle cx='270' cy='456' r='0.6' fill='white' opacity='0.74'/><circle cx='308' cy='76' r='0.75' fill='white' opacity='0.35'/></svg>");
+}
+
+.footer-sky::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='389' height='389'><circle cx='203' cy='311' r='0.75' fill='white' opacity='0.43'/><circle cx='296' cy='272' r='0.9' fill='white' opacity='0.43'/><circle cx='354' cy='99' r='0.9' fill='white' opacity='0.49'/><circle cx='332' cy='310' r='0.9' fill='white' opacity='0.68'/><circle cx='364' cy='157' r='0.9' fill='white' opacity='0.33'/><circle cx='314' cy='337' r='0.6' fill='white' opacity='0.70'/><circle cx='207' cy='309' r='0.9' fill='white' opacity='0.39'/><circle cx='210' cy='340' r='0.9' fill='white' opacity='0.33'/><circle cx='160' cy='197' r='0.75' fill='white' opacity='0.59'/><circle cx='233' cy='264' r='0.75' fill='white' opacity='0.67'/><circle cx='355' cy='11' r='0.75' fill='white' opacity='0.56'/><circle cx='346' cy='286' r='0.6' fill='white' opacity='0.73'/><circle cx='147' cy='299' r='0.75' fill='white' opacity='0.41'/><circle cx='216' cy='369' r='0.9' fill='white' opacity='0.73'/><circle cx='26' cy='28' r='0.75' fill='white' opacity='0.39'/><circle cx='234' cy='216' r='0.9' fill='white' opacity='0.71'/></svg>");
+}
+
+.shooting-star {
+  display: none;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .footer-sky::before,
+  .footer-sky::after {
+    animation: star-twinkle 6s ease-in-out infinite;
+  }
+
+  .footer-sky::after {
+    animation-delay: -3s;
+  }
+
+  .shooting-star {
+    display: block;
+    position: absolute;
+    top: 9%;
+    left: 72%;
+    width: 9rem;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(to right, #fff, transparent);
+    opacity: 0;
+    animation: shooting-star 14s ease-out 3s infinite;
+  }
+}
+
+@keyframes shooting-star {
+  0% { opacity: 0; transform: rotate(-18deg) translateX(0); }
+  1% { opacity: 1; }
+  7% { opacity: 0; transform: rotate(-18deg) translateX(-26rem); }
+  100% { opacity: 0; transform: rotate(-18deg) translateX(-26rem); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
 /* <Stamp>: patchy ink, and a thump down onto the page. */
 .stamp-ink {
   -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
