@@ -42,13 +42,15 @@ export function CompactChapter({ program }: { program: Program }) {
             ))}
           </ul>
         </Reveal>
-        <Reveal delay={200} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          {links.map((link, i) => (
-            <Cta key={link.label} href={link.href} disabled={link.disabled} variant={i === 0 ? "solid" : "line"}>
-              {link.label}
-            </Cta>
-          ))}
-        </Reveal>
+        {links.length > 0 && (
+          <Reveal delay={200} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            {links.map((link, i) => (
+              <Cta key={link.label} href={link.href} disabled={link.disabled} variant={i === 0 ? "solid" : "line"}>
+                {link.label}
+              </Cta>
+            ))}
+          </Reveal>
+        )}
       </div>
     </article>
   );
