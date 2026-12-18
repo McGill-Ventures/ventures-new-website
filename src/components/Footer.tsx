@@ -39,6 +39,8 @@ const contactInfo = {
   location: "Montreal, QC",
 };
 
+const [emailUser, emailDomain] = contactInfo.email.split("@");
+
 const NEWSLETTER_URL = "https://mcgillventuresclub.substack.com/subscribe";
 
 const socials = [
@@ -67,14 +69,19 @@ function FooterLink({
 }) {
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(LINK, "whitespace-nowrap")}
+      >
         {label}
         <span className="sr-only">(opens in a new tab)</span>
       </a>
     );
   }
   return (
-    <Link href={href} className={LINK}>
+    <Link href={href} className={cn(LINK, "whitespace-nowrap")}>
       {label}
     </Link>
   );
@@ -89,154 +96,151 @@ export default function Footer({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-black px-6 text-white md:px-12 lg:px-24">
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-10 pt-16 pb-8 lg:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
-          <h2 className="max-w-4xl font-display text-[clamp(2rem,4vw,3.75rem)] leading-[1.02] text-balance">
-            <SplitText text="Join the team behind McGill's startup scene." />
-          </h2>
-          <Reveal delay={300} className="flex flex-wrap gap-4 lg:justify-end">
-            <Button href="/programs">
-              Explore Programs
-              <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Button>
-            {!hideContactCta && (
-              <Button href="/contact" variant="secondary">
-                Get in touch
+    <footer className="bg-grain relative overflow-hidden bg-black text-white">
+      <div className="footer-sky px-6 md:px-12 lg:px-24">
+        <span aria-hidden className="shooting-star" />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-10 pt-16 pb-24 lg:pt-20 lg:pb-32">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
+            <h2 className="max-w-4xl font-display text-[clamp(2rem,4vw,3.75rem)] leading-[1.02] text-balance">
+              <SplitText text="Join the team behind McGill's startup scene." />
+            </h2>
+            <Reveal delay={300} className="flex flex-wrap gap-4 lg:justify-end">
+              <Button href="/programs">
+                Explore Programs
+                <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
-            )}
-          </Reveal>
-        </div>
+              {!hideContactCta && (
+                <Button href="/contact" variant="secondary">
+                  Get in touch
+                </Button>
+              )}
+            </Reveal>
+          </div>
 
-        <div>
-          <Reveal className="grid gap-10 border-t border-white/15 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] xl:grid-cols-[minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,2fr)_minmax(0,1.6fr)]">
-            <div className="md:col-span-2 xl:col-span-1">
-              <Image
-                src="/logos/white_logo_transparent.png"
-                alt="McGill Ventures"
-                width={2592}
-                height={340}
-                className="h-7 w-auto"
-              />
-              <p className="mt-5 max-w-xs font-body text-white/60">
-                McGill University&apos;s venture capital and startup club.
-              </p>
-              <ul className="mt-6 flex gap-3">
-                {socials.map(({ label, href, Icon }) => (
-                  <li key={label}>
+          <div>
+            <Reveal className="grid gap-10 border-t border-white/15 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] xl:grid-cols-[minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(max-content,0.9fr)_minmax(0,2fr)_minmax(0,1.6fr)]">
+              <div className="md:col-span-2 xl:col-span-1">
+                <Image
+                  src="/logos/white_logo_transparent.png"
+                  alt="McGill Ventures"
+                  width={2592}
+                  height={340}
+                  className="h-7 w-auto"
+                />
+                <p className="mt-5 max-w-xs font-body text-white/60">
+                  McGill University&apos;s venture capital and startup club.
+                </p>
+                <ul className="mt-6 flex gap-3">
+                  {socials.map(({ label, href, Icon }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${label} (opens in a new tab)`}
+                        className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
+                      >
+                        <Icon className="size-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-heading text-sm text-white/60">Company</h4>
+                <ul className="mt-4 space-y-3">
+                  {footerLinks.company.map((link) => (
+                    <li key={link.href}>
+                      <FooterLink {...link} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-heading text-sm text-white/60">
+                  Resources
+                </h4>
+                <ul className="mt-4 space-y-3">
+                  {footerLinks.resources.map((link) => (
+                    <li key={link.href}>
+                      <FooterLink {...link} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-heading text-sm text-white/60">Contact</h4>
+                <ul className="mt-4 space-y-3">
+                  <li>
                     <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${label} (opens in a new tab)`}
-                      className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
+                      href={`mailto:${contactInfo.email}`}
+                      className={cn(LINK, "inline-flex items-center gap-2")}
                     >
-                      <Icon className="size-4" />
+                      <Mail className="size-4 shrink-0 text-purple-300" />
+                      <span>
+                        {emailUser}@<wbr />
+                        {emailDomain}
+                      </span>
                     </a>
                   </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-heading text-sm text-white/50">Company</h4>
-              <ul className="mt-4 space-y-3">
-                {footerLinks.company.map((link) => (
-                  <li key={link.href}>
-                    <FooterLink {...link} />
+                  <li className="inline-flex items-center gap-2 font-body text-white/80">
+                    <MapPin className="size-4 shrink-0 text-purple-300" />
+                    {contactInfo.location}
                   </li>
-                ))}
-              </ul>
-            </div>
+                </ul>
+              </div>
 
-            <div>
-              <h4 className="font-heading text-sm text-white/50">Resources</h4>
-              <ul className="mt-4 space-y-3">
-                {footerLinks.resources.map((link) => (
-                  <li key={link.href}>
-                    <FooterLink {...link} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-heading text-sm text-white/50">Contact</h4>
-              <ul className="mt-4 space-y-3">
-                <li>
-                  <a
-                    href={`mailto:${contactInfo.email}`}
-                    className={cn(LINK, "inline-flex items-center gap-2")}
-                  >
-                    <Mail className="size-4 shrink-0 text-purple-300" />
-                    <span className="break-all lg:break-normal">
-                      {contactInfo.email}
-                    </span>
-                  </a>
-                </li>
-                <li className="inline-flex items-center gap-2 font-body text-white/80">
-                  <MapPin className="size-4 shrink-0 text-purple-300" />
-                  {contactInfo.location}
-                </li>
-              </ul>
-            </div>
-
-            {/* Shares the brand's row below xl, so the link columns get a full row. */}
-            <div className="md:col-start-3 md:row-start-1 xl:col-start-auto xl:row-start-auto">
-              <h4 className="font-heading text-sm text-white/50">Newsletter</h4>
-              <p className="mt-4 font-body text-white/80">
-                Monthly updates on the club and Montreal&apos;s startup scene.
-              </p>
-              <Button
-                href={NEWSLETTER_URL}
-                external
-                variant="secondary"
-                size="sm"
-                className="mt-5"
-              >
-                Subscribe
-                <ArrowUpRight className="size-4" />
-              </Button>
-            </div>
-          </Reveal>
-
-          <div className="mt-8 flex flex-col-reverse gap-6 border-t border-white/15 pt-6 font-body text-sm text-white/45 md:flex-row md:items-center md:justify-between">
-            <p>© {currentYear} McGill Ventures. All rights reserved.</p>
-            <a
-              href="https://www.musmcgill.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 transition-colors hover:text-white"
-            >
-              <Image
-                src="/logos/mus_white.png"
-                alt=""
-                width={300}
-                height={299}
-                className="size-10"
-              />
-              <span className="text-balance">
-                An official club of the McGill{" "}
-                <br className="max-md:hidden" />
-                Management Undergraduate Society
-              </span>
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+              {/* Shares the brand's row below xl, so the link columns get a full row. */}
+              <div className="md:col-start-3 md:row-start-1 xl:col-start-auto xl:row-start-auto">
+                <h4 className="font-heading text-sm text-white/60">
+                  Newsletter
+                </h4>
+                <p className="mt-4 font-body text-pretty text-white/80">
+                  Monthly updates on the club and Montreal&apos;s
+                  startup&nbsp;scene.
+                </p>
+                <Button
+                  href={NEWSLETTER_URL}
+                  external
+                  variant="secondary"
+                  size="sm"
+                  className="mt-5"
+                >
+                  Subscribe
+                  <ArrowUpRight className="size-4" />
+                </Button>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      >
-        <Image
-          src="/logos/white_logo_transparent.png"
-          alt=""
-          width={2592}
-          height={340}
-          className="w-[115%] max-w-none opacity-[0.06]"
-        />
+      <div className="relative z-10 px-6 md:px-12 lg:px-24">
+        <div className="mx-auto flex max-w-7xl flex-col-reverse gap-6 py-8 font-body text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>© {currentYear} McGill Ventures. All rights reserved.</p>
+          <a
+            href="https://www.musmcgill.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 transition-colors hover:text-white"
+          >
+            <Image
+              src="/logos/mus_white.png"
+              alt=""
+              width={300}
+              height={299}
+              className="size-10"
+            />
+            <span className="text-balance">
+              An official club of the McGill <br className="max-md:hidden" />
+              Management Undergraduate Society
+            </span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
       </div>
     </footer>
   );
