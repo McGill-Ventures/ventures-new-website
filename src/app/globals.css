@@ -370,7 +370,6 @@ a[href],
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 75%);
   mask-image: linear-gradient(to bottom, #000 30%, transparent 75%);
-  animation: star-twinkle 6s ease-in-out infinite;
 }
 
 .footer-sky::before {
@@ -379,7 +378,6 @@ a[href],
 
 .footer-sky::after {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='389' height='389'><circle cx='203' cy='311' r='0.75' fill='white' opacity='0.43'/><circle cx='296' cy='272' r='0.9' fill='white' opacity='0.43'/><circle cx='354' cy='99' r='0.9' fill='white' opacity='0.49'/><circle cx='332' cy='310' r='0.9' fill='white' opacity='0.68'/><circle cx='364' cy='157' r='0.9' fill='white' opacity='0.33'/><circle cx='314' cy='337' r='0.6' fill='white' opacity='0.70'/><circle cx='207' cy='309' r='0.9' fill='white' opacity='0.39'/><circle cx='210' cy='340' r='0.9' fill='white' opacity='0.33'/><circle cx='160' cy='197' r='0.75' fill='white' opacity='0.59'/><circle cx='233' cy='264' r='0.75' fill='white' opacity='0.67'/><circle cx='355' cy='11' r='0.75' fill='white' opacity='0.56'/><circle cx='346' cy='286' r='0.6' fill='white' opacity='0.73'/><circle cx='147' cy='299' r='0.75' fill='white' opacity='0.41'/><circle cx='216' cy='369' r='0.9' fill='white' opacity='0.73'/><circle cx='26' cy='28' r='0.75' fill='white' opacity='0.39'/><circle cx='234' cy='216' r='0.9' fill='white' opacity='0.71'/></svg>");
-  animation-delay: -3s;
 }
 
 .shooting-star {
@@ -387,6 +385,15 @@ a[href],
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .footer-sky::before,
+  .footer-sky::after {
+    animation: star-twinkle 6s ease-in-out infinite;
+  }
+
+  .footer-sky::after {
+    animation-delay: -3s;
+  }
+
   .shooting-star {
     display: block;
     position: absolute;
