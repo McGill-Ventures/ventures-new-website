@@ -49,3 +49,16 @@ Phones and reduced motion get the stars drawn once as SVG, and never load tsPart
 ```tsx
 <Starfield count={220} className="[mask-image:linear-gradient(to_right,#000_40%,transparent_65%)]" />
 ```
+
+## `<PixelFill>`
+
+Canvas of square cells that fills its parent in a ragged left-to-right sweep on hover or keyboard focus, and clears the same way on leave.
+Drop it as the first child of a `relative isolate overflow-hidden` element.
+Mouse-only: touch devices keep the plain styles.
+
+```tsx
+<Link href="/team" className="group relative isolate overflow-hidden">
+  <PixelFill color="white" />
+  ...
+</Link>
+```
