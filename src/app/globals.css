@@ -5,6 +5,13 @@
 @import "yet-another-react-lightbox/styles.css";
 
 @custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+@custom-variant card-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:where(.group):hover *, :where(.group):focus-visible *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   --background: #ffffff;
