@@ -32,20 +32,20 @@ const REASONS = [
 ];
 
 const flipOnHover =
-  "transition-colors duration-200 can-hover:group-hover:delay-200 can-hover:group-focus-visible:delay-200";
+  "transition-colors duration-200 card-hover:delay-200";
 
 function ArrowBox() {
   return (
     <span
-      className={`relative grid size-8 place-items-center overflow-hidden rounded-md border border-white/30 ${flipOnHover} can-hover:group-hover:border-purple-950 can-hover:group-hover:bg-purple-950 can-hover:group-hover:text-white can-hover:group-focus-visible:border-purple-950 can-hover:group-focus-visible:bg-purple-950 can-hover:group-focus-visible:text-white`}
+      className={`relative grid size-8 place-items-center overflow-hidden rounded-md border border-white/30 ${flipOnHover} card-hover:border-purple-950 card-hover:bg-purple-950 card-hover:text-white`}
     >
       <ArrowUpRight
         aria-hidden
-        className="col-start-1 row-start-1 size-4 transition-transform duration-200 ease-out group-hover:translate-x-[150%] group-hover:-translate-y-[150%] group-hover:duration-300 group-focus-visible:translate-x-[150%] group-focus-visible:-translate-y-[150%] motion-reduce:transition-none"
+        className="col-start-1 row-start-1 size-4 transition-transform duration-200 ease-out card-hover:translate-x-[150%] card-hover:-translate-y-[150%] card-hover:duration-300 motion-reduce:transition-none"
       />
       <ArrowUpRight
         aria-hidden
-        className="col-start-1 row-start-1 size-4 -translate-x-[150%] translate-y-[150%] transition-transform duration-200 ease-out group-hover:translate-0 group-hover:delay-[40ms] group-hover:duration-300 group-focus-visible:translate-0 motion-reduce:transition-none"
+        className="col-start-1 row-start-1 size-4 -translate-x-[150%] translate-y-[150%] transition-transform duration-200 ease-out card-hover:translate-0 card-hover:delay-[40ms] card-hover:duration-300 motion-reduce:transition-none"
       />
     </span>
   );
@@ -71,13 +71,13 @@ export function WhyReasons() {
               />
             </div>
             <div className="flex grow flex-col px-2 pt-6 pb-2">
-              <h3 className={`font-display text-2xl leading-tight ${flipOnHover} can-hover:group-hover:text-purple-950 can-hover:group-focus-visible:text-purple-950`}>
+              <h3 className={`font-display text-2xl leading-tight ${flipOnHover} card-hover:text-purple-950`}>
                 {reason.title}
               </h3>
-              <p className={`mt-3 max-w-md font-body text-purple-100/75 ${flipOnHover} can-hover:group-hover:text-purple-950/75 can-hover:group-focus-visible:text-purple-950/75`}>
+              <p className={`mt-3 max-w-md font-body text-purple-100/75 ${flipOnHover} card-hover:text-purple-950/75`}>
                 {reason.description}
               </p>
-              <span className={`mt-auto flex items-center gap-3 pt-6 font-body text-sm font-semibold ${flipOnHover} can-hover:group-hover:text-purple-950 can-hover:group-focus-visible:text-purple-950`}>
+              <span className={`mt-auto flex items-center gap-3 pt-6 font-body text-sm font-semibold ${flipOnHover} card-hover:text-purple-950`}>
                 {reason.cta}
                 <ArrowBox />
               </span>

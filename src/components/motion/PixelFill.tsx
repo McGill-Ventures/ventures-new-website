@@ -39,10 +39,8 @@ function makeCell(column: number, row: number, previous?: Cell): Cell {
   };
 }
 
-function startPixelFill(canvas: HTMLCanvasElement, host: HTMLElement, options: Options) {
-  const context = canvas.getContext("2d");
-  if (!context) return () => {};
-
+function startPixelFill(context: CanvasRenderingContext2D, host: HTMLElement, options: Options) {
+  const canvas = context.canvas;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const size = options.cellSize;
   let width = 0;
@@ -121,9 +119,9 @@ function startPixelFill(canvas: HTMLCanvasElement, host: HTMLElement, options: O
 
   function paint(now: number) {
     let animating = false;
-    context!.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    context!.clearRect(0, 0, width, height);
-    context!.fillStyle = options.color;
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = options.color;
 
     for (const cell of cells) {
       const progress = Math.min(1, Math.max(0, (now - cell.start) / cell.duration));
@@ -137,11 +135,11 @@ function startPixelFill(canvas: HTMLCanvasElement, host: HTMLElement, options: O
       const right = snap((cell.column + 1) * size);
       const top = snap(cell.row * size);
       const bottom = snap((cell.row + 1) * size);
-      context!.globalAlpha = opacity;
-      context!.fillRect(left, top, right - left, bottom - top);
+      context.globalAlpha = opacity;
+      context.fillRect(left, top, right - left, bottom - top);
     }
 
-    context!.globalAlpha = 1;
+    context.globalAlpha = 1;
     return animating;
   }
 
@@ -203,9 +201,10 @@ export function PixelFill({ color = "white", cellSize = 22, enterMs = 560, leave
   useEffect(() => {
     const canvas = canvasRef.current;
     const host = canvas?.parentElement;
-    if (!canvas || !host) return;
+    const context = canvas?.getContext("2d");
+    if (!host || !context) return;
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    return startPixelFill(canvas, host, { color, cellSize, enterMs, leaveMs });
+    return startPixelFill(context, host, { color, cellSize, enterMs, leaveMs });
   }, [color, cellSize, enterMs, leaveMs]);
 
   return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full" />;
