@@ -23,7 +23,6 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <LegalPage
-      eyebrow="LEGAL"
       title="Privacy Policy"
       updated="October 3, 2026"
       intro={
