@@ -28,7 +28,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  /* One family across the main site. Growth Studio sets its own on .gs-root. */
   font-family: var(--font-plus-jakarta), system-ui, sans-serif;
 }
 
