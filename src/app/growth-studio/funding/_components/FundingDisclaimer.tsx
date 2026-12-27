@@ -23,8 +23,9 @@ function acknowledged(): boolean {
 /**
  * One-time, friendly heads-up shown before a founder uses the matcher: the
  * tool is a starting point and program details should be checked at the
- * source. One click to dismiss; deliberately short and non-legal in tone. Rendered only after mount (localStorage is
- * browser-only), so server and client HTML match.
+ * source. One click to dismiss; deliberately short and non-legal in tone.
+ * Rendered only after mount (localStorage is browser-only), so server and
+ * client HTML match.
  */
 export default function FundingDisclaimer() {
   const pathname = usePathname();
@@ -59,7 +60,7 @@ export default function FundingDisclaimer() {
     <div
       style={{
         position: "fixed", inset: 0, zIndex: 100,
-        background: "rgba(20,12,50,.55)",
+        background: "rgba(20,10,50,.78)",
         display: "flex", alignItems: "center", justifyContent: "center",
         padding: 16, overflowY: "auto",
       }}
@@ -70,15 +71,15 @@ export default function FundingDisclaimer() {
         aria-labelledby="gs-disclaimer-title"
         aria-describedby="gs-disclaimer-body"
         style={{
-          background: "#fff", color: T.ink, borderRadius: 8,
+          background: T.surface, color: T.ink, borderRadius: T.radiusCard,
           maxWidth: 480, width: "100%", padding: "32px 28px",
-          boxShadow: "0 24px 60px rgba(20,12,50,.35)", fontFamily: T.font,
+          boxShadow: T.shadow, fontFamily: T.font,
         }}
       >
-        <p style={{ margin: 0, fontFamily: T.headingFont, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: T.primary }}>
-          QUICK HEADS-UP
+        <p style={{ margin: 0, fontSize: 15, fontWeight: 600, color: T.primary }}>
+          Quick heads-up
         </p>
-        <h2 id="gs-disclaimer-title" style={{ margin: "10px 0 12px", fontFamily: T.headingFont, fontSize: 24, lineHeight: 1.2 }}>
+        <h2 id="gs-disclaimer-title" style={{ margin: "8px 0 12px", fontSize: 28, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
           Use this as a starting point
         </h2>
         <p id="gs-disclaimer-body" style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: T.inkSoft }}>

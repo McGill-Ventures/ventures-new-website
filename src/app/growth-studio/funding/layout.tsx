@@ -1,6 +1,6 @@
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
-import Interactions from "../_components/Interactions";
+import { EMAIL } from "../_components/links";
 import FundingDisclaimer from "./_components/FundingDisclaimer";
 
 /**
@@ -10,11 +10,10 @@ import FundingDisclaimer from "./_components/FundingDisclaimer";
 export default function FundingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Nav active="funding" ctaHref="mailto:hello.growthstudio@gmail.com" />
+      <Nav current="/growth-studio/funding" contactHref={`mailto:${EMAIL}`} />
       {children}
       <FundingDisclaimer />
       <Footer />
-      <Interactions />
     </>
   );
 }
