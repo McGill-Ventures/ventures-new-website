@@ -13,7 +13,11 @@ export function Shell({ children }: { children: ReactNode }) {
     <main className="relative -mt-20 min-h-svh overflow-clip bg-black font-body text-white">
       <div aria-hidden className="animate-orb pointer-events-none absolute -top-48 -left-48 size-[36rem] rounded-full bg-purple-700/80 blur-3xl" />
       <div aria-hidden className="animate-orb pointer-events-none absolute -right-24 -bottom-40 size-[32rem] rounded-full bg-purple-600/45 blur-3xl [animation-delay:-8s]" />
-      <Starfield className="[mask-image:linear-gradient(to_bottom,#000_60%,transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="sticky top-0 h-lvh">
+          <Starfield className="[mask-image:linear-gradient(to_bottom,#000_60%,transparent)]" />
+        </div>
+      </div>
       <div className="relative mx-auto max-w-4xl px-5 pt-32 pb-24 md:pt-36">{children}</div>
     </main>
   );
