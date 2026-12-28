@@ -16,6 +16,7 @@
   --color-purple-200: #dcd5fb;
   --color-purple-100: #ece9f9;
   --color-purple-50: #f6f5fb; /* lavender */
+  text-wrap: pretty;
 }
 
 .gs-theme ::selection {
@@ -55,6 +56,9 @@
 
 /* Six links in the bar only fit the narrowest desktop widths when set closer together. */
 @media (min-width: 64rem) and (max-width: 70rem) {
+  .gs-theme nav[aria-label="Main"] {
+    gap: 1rem;
+  }
   .gs-theme nav[aria-label="Main"] > div {
     gap: 0.375rem;
   }
