@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
-      eyebrow="LEGAL"
       title="Terms & Conditions"
       updated="September 2, 2026"
       intro={
@@ -35,7 +34,7 @@ export default function TermsPage() {
           agree to them. Please read them together with our{" "}
           <Link
             href="/growth-studio/privacy"
-            style={{ color: "var(--purple,#3a1fb0)", fontWeight: 700 }}
+            className="font-semibold text-purple-700 underline underline-offset-4"
           >
             Privacy Policy
           </Link>

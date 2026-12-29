@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, Hanken_Grotesk } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 // Every font and stylesheet enters here. <Link> prefetch preloads route-level ones on every page that links to the route.
 import "./globals.css";
 import { syncNav } from "@/lib/navSync";
-
-// Growth Studio heading face. No preload, or every main-site page would fetch it unused.
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-space-grotesk",
-  preload: false,
-});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-plus-jakarta",
-});
-
-// Growth Studio body face. No preload, or every main-site page would fetch it unused.
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-hanken-grotesk",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -50,7 +34,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <head>
       </head>
-      <body className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${hankenGrotesk.variable} font-sans antialiased`}>
+      <body className={`${plusJakarta.variable} font-sans antialiased`}>
         {children}
         {/* Inline, so the nav reacts to scrolling before the page's JS arrives. */}
         <script dangerouslySetInnerHTML={{ __html: `(${syncNav})()` }} />

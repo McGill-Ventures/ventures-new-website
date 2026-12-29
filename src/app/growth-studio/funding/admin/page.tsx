@@ -54,7 +54,7 @@ export default function AdminPage() {
     return (
       <Shell><Brand />
         <Card>
-          <h1 style={{ fontSize: 26, fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>Admin sign in</h1>
+          <h1 style={{ fontSize: 26, fontWeight: 700, margin: 0, letterSpacing: "-0.03em" }}>Admin sign in</h1>
           <p style={{ color: T.muted, marginTop: 8, fontSize: 15 }}>Enter the team password to manage the data.</p>
           <div style={{ display: "grid", gap: 10, marginTop: 20, maxWidth: 360 }}>
             <input type="password" placeholder="Password" value={password}
@@ -102,7 +102,7 @@ function Console() {
 function TabBtn({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button onClick={onClick} style={{
-      background: active ? T.primary : T.surface, color: active ? "#fff" : T.inkSoft,
+      background: active ? T.primary : T.surface, color: active ? T.onPrimary : T.inkSoft,
       border: `1.5px solid ${active ? T.primary : T.line}`, borderRadius: T.radiusBtn,
       padding: "10px 20px", fontSize: 14.5, fontWeight: 700, cursor: "pointer", fontFamily: T.font,
     }}>{children}</button>
@@ -110,7 +110,7 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
 }
 
 const PRIORITY_STYLE: Record<Priority, { fg: string; bg: string; label: string }> = {
-  high: { fg: "#B91C1C", bg: "#FEE2E2", label: "High" },
+  high: { fg: T.danger, bg: T.dangerSoft, label: "High" },
   medium: { fg: T.amber, bg: T.amberSoft, label: "Medium" },
   low: { fg: T.muted, bg: T.lineSoft, label: "Low" },
 };
@@ -160,11 +160,11 @@ function AttentionDashboard({ onEdit }: { onEdit: (id: string) => void }) {
     <div style={{ display: "grid", gap: 16 }}>
       <Card>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8 }}>
-          <h1 style={{ fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>What needs your attention</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 700, margin: 0, letterSpacing: "-0.03em" }}>What needs your attention</h1>
           <span style={{ fontSize: 13.5, color: T.muted }}>{total} programs, {items.length} items</span>
         </div>
         <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap" }}>
-          <Stat n={summary?.high ?? 0} label="High" fg="#B91C1C" bg="#FEE2E2" />
+          <Stat n={summary?.high ?? 0} label="High" fg={T.danger} bg={T.dangerSoft} />
           <Stat n={summary?.medium ?? 0} label="Medium" fg={T.amber} bg={T.amberSoft} />
           <Stat n={summary?.low ?? 0} label="Low" fg={T.muted} bg={T.lineSoft} />
         </div>
@@ -199,13 +199,13 @@ function AttentionDashboard({ onEdit }: { onEdit: (id: string) => void }) {
                   <button onClick={() => onEdit(it.id)} style={{ ...btnGhost, padding: "7px 16px", fontSize: 13.5 }}>Edit</button>
                   {it.quick_actions.includes("mark_reviewed") && (
                     <button disabled={busy === it.id + "mark_reviewed"} onClick={() => quick(it.id, "mark_reviewed")}
-                      style={{ ...btnGhost, padding: "7px 16px", fontSize: 13.5, color: T.success, borderColor: "#BBE7CB" }}>
+                      style={{ ...btnGhost, padding: "7px 16px", fontSize: 13.5, color: T.success, borderColor: T.successSoft }}>
                       {busy === it.id + "mark_reviewed" ? "..." : "Mark reviewed today"}
                     </button>
                   )}
                   {it.quick_actions.includes("set_closed") && (
                     <button disabled={busy === it.id + "set_closed"} onClick={() => quick(it.id, "set_closed")}
-                      style={{ ...btnGhost, padding: "7px 16px", fontSize: 13.5, color: T.danger, borderColor: "#F5C2C2" }}>
+                      style={{ ...btnGhost, padding: "7px 16px", fontSize: 13.5, color: T.danger, borderColor: T.dangerSoft }}>
                       {busy === it.id + "set_closed" ? "..." : "Set closed"}
                     </button>
                   )}
@@ -265,7 +265,7 @@ function AnalyticsTab() {
     <div style={{ display: "grid", gap: 16 }}>
       <Card>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8 }}>
-          <h1 style={{ fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>Growth Studio website traffic</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 700, margin: 0, letterSpacing: "-0.03em" }}>Growth Studio website traffic</h1>
           <span style={{ fontSize: 13.5, color: loadError ? T.danger : T.muted }}>
             {loadError ? `${loadError.replace(/[.!?]?$/, (p) => p || ".")} Showing data from ${time(updatedAt!)}.` : `Updated ${time(updatedAt!)}, refreshes every minute`}
           </span>
@@ -310,7 +310,7 @@ function RankedList({ title, note, items, empty }: { title: string; note: string
 function Stat({ n, label, fg, bg }: { n: number; label: string; fg: string; bg: string }) {
   return (
     <div style={{ background: bg, borderRadius: 14, padding: "14px 20px", minWidth: 96 }}>
-      <div style={{ fontSize: 26, fontWeight: 800, color: fg, lineHeight: 1 }}>{n}</div>
+      <div style={{ fontSize: 26, fontWeight: 700, color: fg, lineHeight: 1 }}>{n}</div>
       <div style={{ fontSize: 12.5, color: fg, marginTop: 4, fontWeight: 600 }}>{label}</div>
     </div>
   );
@@ -418,7 +418,7 @@ function RecordForm({
   function set(key: string, v: unknown) { onChange({ ...value, [key]: v }); }
   return (
     <Card>
-      <h1 style={{ fontSize: 23, fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>
+      <h1 style={{ fontSize: 23, fontWeight: 700, margin: 0, letterSpacing: "-0.03em" }}>
         {isNew ? "New entry" : String(value[nameKey] ?? value.id)}
       </h1>
       <div style={{ display: "grid", gap: 18, marginTop: 22 }}>
@@ -435,7 +435,7 @@ function RecordForm({
           <button onClick={onSave} style={btnPrimary}>Save</button>
           <button onClick={onCancel} style={btnGhost}>Cancel</button>
         </div>
-        {onDelete && <button onClick={onDelete} style={{ ...btnGhost, color: T.danger, borderColor: "#F5C2C2" }}>Delete</button>}
+        {onDelete && <button onClick={onDelete} style={{ ...btnGhost, color: T.danger, borderColor: T.dangerSoft }}>Delete</button>}
       </div>
     </Card>
   );

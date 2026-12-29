@@ -2,91 +2,24 @@
 "use client";
 
 import { type ReactNode, type CSSProperties } from "react";
-import { T, chipFor } from "@/lib/funding/theme";
+import { Starfield } from "@/components/motion";
+import { T } from "@/lib/funding/theme";
 
-/* ---------- Page shell: lavender canvas + decorative texture ---------- */
+/* ---------- Page shell: dark canvas, glows and stars ---------- */
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
-    <main
-      style={{
-        minHeight: "70vh",
-        background: T.canvasTop,
-        color: T.ink,
-        fontFamily: T.font,
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      <Texture />
-      <div
-        style={{
-          position: "relative",
-          maxWidth: 900,
-          margin: "0 auto",
-          padding: "56px 20px 96px",
-        }}
-      >
-        {children}
+    // Pulled up under the transparent header, so `-mt-20` tracks its height.
+    <main className="relative -mt-20 min-h-svh overflow-clip bg-black font-body text-white">
+      <div aria-hidden className="animate-orb pointer-events-none absolute -top-48 -left-48 size-[36rem] rounded-full bg-purple-700/80 blur-3xl" />
+      <div aria-hidden className="animate-orb pointer-events-none absolute -right-24 -bottom-40 size-[32rem] rounded-full bg-purple-600/45 blur-3xl [animation-delay:-8s]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="sticky top-0 h-lvh">
+          <Starfield className="[mask-image:linear-gradient(to_bottom,#000_60%,transparent)]" />
+        </div>
       </div>
+      <div className="relative mx-auto max-w-4xl px-5 pt-32 pb-24 md:pt-36">{children}</div>
     </main>
-  );
-}
-
-// Subtle dot grids and wave lines, echoing the reference art direction.
-function Texture() {
-  const dots = (style: CSSProperties) => (
-    <div
-      style={{
-        position: "absolute",
-        width: 120,
-        height: 120,
-        backgroundImage: `radial-gradient(${T.primaryRing} 1.4px, transparent 1.4px)`,
-        backgroundSize: "14px 14px",
-        opacity: 0.55,
-        ...style,
-      }}
-    />
-  );
-  return (
-    <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {dots({ top: 120, left: 12 })}
-      {dots({ bottom: 90, right: 18 })}
-      <svg
-        style={{ position: "absolute", bottom: -20, left: -60, opacity: 0.5 }}
-        width="420"
-        height="260"
-        viewBox="0 0 420 260"
-        fill="none"
-      >
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path
-            key={i}
-            d={`M-20 ${120 + i * 22} C 90 ${60 + i * 22}, 200 ${190 + i * 18}, 440 ${90 + i * 20}`}
-            stroke={T.primaryRing}
-            strokeWidth="1.1"
-            fill="none"
-          />
-        ))}
-      </svg>
-      <svg
-        style={{ position: "absolute", top: -30, right: -80, opacity: 0.5 }}
-        width="420"
-        height="260"
-        viewBox="0 0 420 260"
-        fill="none"
-      >
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path
-            key={i}
-            d={`M-20 ${90 + i * 20} C 120 ${170 + i * 18}, 240 ${40 + i * 22}, 440 ${130 + i * 20}`}
-            stroke={T.primaryRing}
-            strokeWidth="1.1"
-            fill="none"
-          />
-        ))}
-      </svg>
-    </div>
   );
 }
 
@@ -115,27 +48,19 @@ export function Card({
 
 /* ---------- Brand line ---------- */
 
-const BRAND_TEXT: CSSProperties = {
-  fontSize: 12,
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  fontWeight: 700,
-  fontFamily: T.headingFont,
-};
-
 export function Brand({ href = "/growth-studio/funding" }: { href?: string }) {
   return (
-    <div style={{ marginBottom: 22 }}>
-      <a href={href} style={{ ...BRAND_TEXT, display: "inline-block", color: T.primary, textDecoration: "none" }}>
+    <div className="mb-7 font-heading">
+      <a href={href} className="text-xl text-white transition-colors hover:text-purple-200">
         Growth Studio · Funding tool
       </a>
-      <p style={{ ...BRAND_TEXT, fontWeight: 600, margin: "6px 0 0", color: T.muted }}>
+      <p className="mt-1 text-sm text-white/60">
         Powered by{" "}
         <a
           href="https://www.linkedin.com/in/ronardyabellard/"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: T.primary, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}
+          className="font-bold text-purple-300 underline underline-offset-4 transition-colors hover:text-white"
         >
           Ronardy Abellard
         </a>{" "}
@@ -200,8 +125,7 @@ export function QuestionHead({
           fontSize: 32,
           lineHeight: 1.15,
           fontWeight: 700,
-          fontFamily: T.headingFont,
-          letterSpacing: "-0.02em",
+          letterSpacing: "-0.03em",
           margin: "18px 0 0",
         }}
       >
@@ -243,13 +167,14 @@ export function OptionGrid({
         marginTop: 28,
       }}
     >
-      {options.map((opt, i) => {
+      {options.map((opt) => {
         const isSel = Array.isArray(selected) ? selected.includes(opt.value) : selected === opt.value;
-        const chip = chipFor(i);
         const Icon = opt.Icon;
         return (
           <button
             key={String(opt.value)}
+            type="button"
+            aria-pressed={isSel}
             onClick={() => onSelect(opt.value)}
             style={{
               display: "flex",
@@ -260,7 +185,6 @@ export function OptionGrid({
               borderRadius: T.radiusOption,
               border: `1.5px solid ${isSel ? T.primary : T.line}`,
               background: isSel ? T.primarySoft : T.surface,
-              boxShadow: isSel ? "none" : T.shadowSoft,
               cursor: "pointer",
               transition: "all 130ms ease",
               fontFamily: T.font,
@@ -279,13 +203,13 @@ export function OptionGrid({
                   width: 44,
                   height: 44,
                   borderRadius: 999,
-                  background: chip.bg,
+                  background: isSel ? T.primary : T.primarySoft,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Icon size={21} strokeWidth={2} color={chip.fg} />
+                <Icon size={21} strokeWidth={2} color={isSel ? T.onPrimary : T.primary} />
               </span>
             )}
             <span style={{ minWidth: 0 }}>
@@ -357,7 +281,7 @@ export function NavRow({
 
 export const btnPrimary: CSSProperties = {
   background: T.primary,
-  color: T.yellow,
+  color: T.onPrimary,
   border: "none",
   borderRadius: T.radiusBtn,
   padding: "13px 30px",
@@ -365,13 +289,12 @@ export const btnPrimary: CSSProperties = {
   fontWeight: 700,
   cursor: "pointer",
   fontFamily: T.font,
-  boxShadow: "0 8px 20px -8px rgba(58, 31, 176, 0.45)",
 };
 
 export const btnGhost: CSSProperties = {
-  background: T.surface,
-  color: T.primary,
-  border: `1.5px solid ${T.primaryRing}`,
+  background: "transparent",
+  color: T.ink,
+  border: `1px solid ${T.line}`,
   borderRadius: T.radiusBtn,
   padding: "12px 30px",
   fontSize: 15,
@@ -388,7 +311,7 @@ export const inputStyle: CSSProperties = {
   fontSize: 15,
   fontFamily: T.font,
   color: T.ink,
-  outline: "none",
+  colorScheme: "dark",
   width: "100%",
   boxSizing: "border-box",
 };

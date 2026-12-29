@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Nav from "../_components/Nav";
-import Footer from "../_components/Footer";
-import Interactions from "../_components/Interactions";
-import TeamWash from "../_components/TeamWash";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/motion";
+import { Cta } from "@/components/programs/Cta";
+import { cn } from "@/lib/utils";
+import { Band } from "../_components/Band";
+import { Hero } from "../_components/Hero";
+import { Page } from "../_components/Page";
+import { EMAIL } from "../_components/links";
 
 export const metadata: Metadata = {
   title: "Our Team — Growth Studio",
@@ -17,138 +21,184 @@ export const metadata: Metadata = {
   },
 };
 
+type Member = {
+  name: string;
+  image: string;
+  linkedin: string;
+  studies: string;
+  tool: string;
+  affiliations: string[];
+};
+
+const GROUPS: { title: string; members: Member[] }[] = [
+  {
+    title: "Directors",
+    members: [
+      {
+        name: "Emiko McLean",
+        image: "/growth-studio/emiko-mclean-headshot.jpg",
+        linkedin: "https://www.linkedin.com/in/emiko-mclean",
+        studies: "2nd Year MSc, Surgical and Interventional Sciences",
+        tool: "Granola",
+        affiliations: ["Front Row Ventures"],
+      },
+      {
+        name: "Anthony Melki",
+        image: "/growth-studio/anthony-melki-headshot.jpg",
+        linkedin: "https://www.linkedin.com/in/anthony-melki-947841252/",
+        studies: "4th Year BEng, Mechanical Engineering",
+        tool: "n8n",
+        affiliations: ["ProductShop"],
+      },
+      {
+        name: "Sophia Mahiout",
+        image: "/growth-studio/sophia-mahiout-headshot.jpg",
+        linkedin: "https://www.linkedin.com/in/sophia-mahiout-153785354/",
+        studies: "1st Year, Doctor of Dental Medicine",
+        tool: "read.ai",
+        affiliations: ["180 Degrees Consulting"],
+      },
+    ],
+  },
+  {
+    title: "Consultants",
+    members: [
+      {
+        name: "Ronardy Abellard",
+        image: "/growth-studio/ronardy-abellard-headshot.jpg",
+        linkedin: "https://www.linkedin.com/in/ronardyabellard/",
+        studies: "4th Year BEng, Materials Engineering",
+        tool: "Claude",
+        affiliations: ["McGill Innovation Fund"],
+      },
+      {
+        name: "Joey Marsh",
+        image: "/growth-studio/joey-marsh-headshot.jpg",
+        linkedin: "https://www.linkedin.com/in/joeymarsh9/",
+        studies: "2nd Year BCom, Finance",
+        tool: "Claude Code",
+        affiliations: ["Lunea Capital"],
+      },
+    ],
+  },
+  {
+    title: "Partnerships & Outreach",
+    members: [
+      {
+        name: "Max Hauser",
+        image: "/headshots/team/max_hauser.jpg",
+        linkedin: "https://www.linkedin.com/in/maxwvhauser",
+        studies: "2nd Year BCom, Honours Economics",
+        tool: "SalesQL",
+        affiliations: ["Strategic Ventures LLC"],
+      },
+    ],
+  },
+  {
+    title: "Advisors",
+    members: [
+      {
+        name: "Gael González",
+        image: "/growth-studio/gael-gonzalez-headshot.jpg",
+        linkedin: "https://www.linkedin.com/in/gaelhgonzalez/",
+        studies: "4th Year BCom, Strategic Management & Finance",
+        tool: "Opennote",
+        affiliations: ["Co-President (McGill Ventures)", "Front Row Ventures"],
+      },
+      {
+        name: "Delfina Guan",
+        image: "/growth-studio/delfina-guan-headshot.jpg",
+        linkedin: "https://ca.linkedin.com/in/delfina-lian-guan",
+        studies: "4th Year BCom, Finance, Accounting & Business Analytics",
+        tool: "Gemini Notebook",
+        affiliations: ["Internal Advisor", "PwC Canada"],
+      },
+    ],
+  },
+];
+
+/** The main team page's portrait tile, with the studies and tool underneath.
+ *  `tight` shrinks the text on phones, for three to a row. */
+function MemberTile({ member, delay, tight }: { member: Member; delay: number; tight: boolean }) {
+  const { name, image, linkedin, studies, tool, affiliations } = member;
+  return (
+    <Reveal as="li" delay={delay}>
+      <a
+        href={linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-400"
+      >
+        <span className="relative block aspect-[4/5] overflow-hidden bg-white/5">
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 300px"
+            className="object-cover transition-[scale,filter] duration-700 ease-out pointer-fine:grayscale group-hover:scale-[1.06] group-hover:grayscale-0 group-focus-visible:grayscale-0"
+          />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 via-35% to-transparent" />
+          <span
+            aria-hidden
+            className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-black/70 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            <ArrowUpRight className="size-4" />
+          </span>
+          <span className={cn("absolute inset-x-0 bottom-0 p-3 text-white transition-transform duration-500 ease-out group-hover:-translate-y-1 md:p-4", tight && "max-sm:p-2")}>
+            <span className={cn("block font-display text-lg leading-[1.05] text-balance md:text-2xl", tight && "max-sm:text-sm")}>{name}</span>
+            <span className={cn("mt-1.5 block font-heading text-xs text-purple-300 md:text-sm", tight && "max-sm:mt-1 max-sm:text-[0.625rem] max-sm:leading-tight")}>
+              {affiliations.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </span>
+          </span>
+        </span>
+        <span className={cn("mt-4 block font-body text-sm leading-relaxed text-purple-950/85 md:text-base", tight && "max-sm:mt-3 max-sm:text-xs max-sm:leading-snug")}>
+          <span className="block">{studies}</span>
+          <span className="mt-1 block text-purple-950/65">Favourite productivity tool: {tool}</span>
+        </span>
+        <span className="sr-only">on LinkedIn (opens in a new tab)</span>
+      </a>
+    </Reveal>
+  );
+}
+
 export default function TeamPage() {
   return (
-    <>
-      <div data-team-page="">
-      <Nav active={"team"} ctaHref={"mailto:hello.growthstudio@gmail.com"} />
-      <main>
-        <header className="gs-wrap gs-team-head" style={{ position: 'relative', zIndex: '1', maxWidth: '1200px', margin: '0 auto', padding: '80px 32px 20px' }}>
-          <div data-reveal="">
-            <p style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--purple,#3a1fb0)', margin: '0 0 16px' }}>OUR TEAM</p>
-            <h1 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: 'clamp(36px,5vw,60px)', lineHeight: '1.02', letterSpacing: '-.02em', margin: '0 0 18px', maxWidth: '760px' }}>We bias towards execution.</h1>
-            <p style={{ fontSize: '18px', lineHeight: '1.6', color: 'rgba(36,20,84,.75)', maxWidth: '640px', margin: '0' }}>Growth Studio&apos;s consultants are students passionate about startups and venture, trained through the McGill Ventures Analyst Program and shaped by experience building and investing. We&apos;re backed by experienced advisors from across our network.</p>
-          </div>
-        </header>
-        <section className="gs-wrap" id="directors" style={{ position: 'relative', zIndex: '1', maxWidth: '1200px', margin: '0 auto', padding: '64px 32px 0' }}>
-          <div data-reveal="" style={{ maxWidth: '680px', marginBottom: '56px' }}>
-            <p className="gs-team-label" style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--purple,#3a1fb0)', margin: '0 0 16px' }}>DIRECTORS</p>
-          </div>
-          <div className="gs-grid" data-team-row="" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '16px' }}>
-            <a href="https://www.linkedin.com/in/emiko-mclean" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="0" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-              <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-              </span>
-              <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                <Image src="/growth-studio/emiko-mclean-headshot.jpg" alt="Emiko McLean headshot" width={800} height={800} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Emiko McLean</h3>
-              <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>2nd Year MSc, Surgical and Interventional Sciences<br />Favourite productivity tool: Granola</p>
-              <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>FRONT ROW VENTURES</p>
-            </a>
-            <a href="https://www.linkedin.com/in/anthony-melki-947841252/" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="90" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-              <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-              </span>
-              <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                <Image src="/growth-studio/anthony-melki-headshot.jpg" alt="Anthony Melki headshot" width={800} height={800} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Anthony Melki</h3>
-              <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>4th Year BEng, Mechanical Engineering<br />Favourite productivity tool: n8n</p>
-              <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>PRODUCTSHOP</p>
-            </a>
-            <a href="https://www.linkedin.com/in/sophia-mahiout-153785354/" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="180" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-              <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-              </span>
-              <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                <Image src="/growth-studio/sophia-mahiout-headshot.jpg" alt="Sophia Mahiout headshot" width={800} height={800} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Sophia Mahiout</h3>
-              <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>1st Year, Doctor of Dental Medicine<br />Favourite productivity tool: read.ai</p>
-              <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>180 DEGREES CONSULTING</p>
-            </a>
-          </div>
-          <div className="gs-grid gs-team-groups" data-reveal="" style={{ margin: '80px 0 0', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', columnGap: '16px', rowGap: '64px', paddingBottom: '72px' }}>
-            <div className="gs-team-group" style={{ gridColumn: 'span 2' }}>
-              <p className="gs-team-label" style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--purple,#3a1fb0)', margin: '0 0 32px', paddingLeft: '28px' }}>CONSULTANTS</p>
-              <div data-team-row="" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '16px' }}>
-                <a href="https://www.linkedin.com/in/ronardyabellard/" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="0" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-                  <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-                  </span>
-                  <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                    <Image src="/growth-studio/ronardy-abellard-headshot.jpg" alt="Ronardy Abellard headshot" width={800} height={800} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Ronardy Abellard</h3>
-                  <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>4th Year BEng, Materials Engineering<br />Favourite productivity tool: Claude</p>
-                  <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>MCGILL INNOVATION FUND</p>
-                </a>
-                <a href="https://www.linkedin.com/in/joeymarsh9/" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="90" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-                  <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-                  </span>
-                  <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                    <Image src="/growth-studio/joey-marsh-headshot.jpg" alt="Joey Marsh headshot" width={800} height={800} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Joey Marsh</h3>
-                  <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>2nd Year BCom, Finance<br />Favourite productivity tool: Claude Code</p>
-                  <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>LUNEA CAPITAL</p>
-                </a>
-              </div>
-            </div>
-            <div className="gs-team-group">
-              <p className="gs-team-label" style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--purple,#3a1fb0)', margin: '0 0 32px', paddingLeft: '28px' }}>PARTNERSHIPS &amp; OUTREACH</p>
-              <div data-team-row="" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr', gap: '16px' }}>
-                {/* No headshot yet: initials placeholder until one arrives. */}
-                <a href="https://www.linkedin.com/in/maxwvhauser" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="180" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-                  <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-                  </span>
-                  <div data-photo="" data-photo-placeholder="" role="img" aria-label="Max Hauser (photo coming soon)" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(58,31,176,.08)', color: 'var(--purple,#3a1fb0)', fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: '44px', letterSpacing: '.02em' }}>
-                    MH
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Max Hauser</h3>
-                  <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>2nd Year BCom, Honours Economics<br />Favourite productivity tool: SalesQL</p>
-                  <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>STRATEGIC VENTURES LLC</p>
-                </a>
-              </div>
-            </div>
-            <div className="gs-team-group" style={{ gridColumn: 'span 2' }}>
-              <p className="gs-team-label" style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--purple,#3a1fb0)', margin: '0 0 32px', paddingLeft: '28px' }}>ADVISORS</p>
-              <div data-team-row="" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '16px' }}>
-                <a href="https://www.linkedin.com/in/gaelhgonzalez/" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="0" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-                  <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-                  </span>
-                  <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                    <Image src="/growth-studio/gael-gonzalez-headshot.jpg" alt="Gael González headshot" width={800} height={800} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Gael González</h3>
-                  <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>4th Year BCom, Strategic Management & Finance<br />Favourite productivity tool: Opennote</p>
-                  <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>CO-PRESIDENT (MCGILL VENTURES)<br />FRONT ROW VENTURES</p>
-                </a>
-                <a href="https://ca.linkedin.com/in/delfina-lian-guan" target="_blank" rel="noopener" data-team-card="" data-reveal="" data-delay="90" style={{ position: 'relative', isolation: 'isolate', textDecoration: 'none', color: 'inherit', display: 'block', padding: '36px 28px 32px', borderRadius: '14px' }}>
-                  <span data-splash="" aria-hidden="true" style={{ position: 'absolute', inset: '-26%', zIndex: '-1', opacity: '0', pointerEvents: 'none' }}>
-                  </span>
-                  <div data-photo="" style={{ width: '152px', height: '152px', borderRadius: '50%', overflow: 'hidden', marginBottom: '22px', filter: 'grayscale(1)', transition: 'filter .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)' }}>
-                    <Image src="/growth-studio/delfina-guan-headshot.jpg" alt="Delfina Guan headshot" width={400} height={400} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '600', fontSize: '20px', margin: '0 0 6px' }}>Delfina Guan</h3>
-                  <p style={{ fontSize: '14.5px', lineHeight: '1.5', color: 'rgba(36,20,84,.68)', margin: '0 0 10px' }}>4th Year BCom, Finance, Accounting &amp; Business Analytics<br />Favourite productivity tool: Gemini Notebook</p>
-                  <p style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '.04em', color: 'var(--purple,#3a1fb0)', margin: '0' }}>INTERNAL ADVISOR<br />PwC CANADA</p>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="gs-wrap" style={{ position: 'relative', zIndex: '1', maxWidth: '1200px', margin: '0 auto', padding: '8px 32px 120px' }}>
-          <div className="gs-card-pad" style={{ background: 'var(--purple,#3a1fb0)', borderRadius: '20px', padding: '64px 56px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '32px' }}>
-            <div style={{ maxWidth: '620px' }}>
-              <p style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--yellow,#f3f13a)', margin: '0 0 14px' }}>WANT TO JOIN US?</p>
-              <h2 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: 'clamp(28px,3.4vw,40px)', lineHeight: '1.05', letterSpacing: '-.02em', color: '#fff', margin: '0' }}>We&apos;re not recruiting right now, but we&apos;d love to hear from students interested in making big impacts on early startups.</h2>
-            </div>
-            <a href="/growth-studio/careers" data-hover={`{"transform":"translateY(-2px)","boxShadow":"0 10px 26px rgba(0,0,0,.28)"}`} style={{ flex: 'none', textDecoration: 'none', background: 'var(--yellow,#f3f13a)', color: 'var(--purple,#3a1fb0)', fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: '16px', padding: '16px 30px', borderRadius: '2px', transition: 'transform .18s ease,box-shadow .18s ease', display: 'inline-block' }}>Learn more here →</a>
-          </div>
-        </section>
-      </main>
-      <Footer raised />
-      </div>
-      <Interactions />
-      <TeamWash />
-    </>
+    <Page
+      current="/growth-studio/team"
+      contactHref={`mailto:${EMAIL}`}
+      cta={{
+        title: "Want to join us?",
+        body: "We're not recruiting right now, but we'd love to hear from students interested in making big impacts on early startups.",
+        actions: <Cta href="/growth-studio/careers">Learn more here</Cta>,
+      }}
+    >
+      <Hero
+        short
+        title="We bias towards execution."
+        lede="Growth Studio's consultants are students passionate about startups and venture, trained through the McGill Ventures Analyst Program and shaped by experience building and investing. We're backed by experienced advisors from across our network."
+      />
+
+      <Band className="pt-10 lg:pt-16">
+        <div className="flex flex-col gap-20 lg:gap-28">
+          {GROUPS.map(({ title, members }) => {
+            const trio = members.length === 3;
+            return (
+              <section key={title} id={title.toLowerCase().replace(/[^a-z]+/g, "-")} className="grid gap-8 border-t border-purple-950/15 pt-6 lg:grid-cols-12 lg:gap-x-6">
+                <h2 className="font-display text-3xl leading-tight text-balance md:text-4xl lg:col-span-3">{title}</h2>
+                <ul className={cn("grid gap-y-10 sm:grid-cols-3 sm:gap-x-4 md:gap-x-6 lg:col-span-9", trio ? "grid-cols-3 gap-x-2" : "grid-cols-2 gap-x-4")}>
+                  {members.map((member, i) => (
+                    <MemberTile key={member.name} member={member} delay={i * 80} tight={trio} />
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      </Band>
+    </Page>
   );
 }

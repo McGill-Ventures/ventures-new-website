@@ -1,52 +1,34 @@
-// Visual system for the funding tool, aligned to the Growth Studio brand
-// (purple #3a1fb0, yellow #f3f13a, ink #241454, Space Grotesk headings,
-// Hanken Grotesk body). Every funding page imports from here.
+// Visual system for the funding tool, in Growth Studio's colours: ink canvas,
+// yellow accents, brand purple panels. Every funding page imports from here.
 
 export const T = {
-  primary: "#3a1fb0",
-  primaryHover: "#2e188f",
-  primarySoft: "#ece9f9",
-  primaryRing: "#c9c1ec",
-  yellow: "#f3f13a",
+  /** Accent for text, borders and solid buttons. Text on top of it is `onPrimary`. */
+  primary: "#f3f13a",
+  onPrimary: "#241454",
+  primarySoft: "rgba(243, 241, 58, 0.13)",
+  primaryRing: "rgba(243, 241, 58, 0.35)",
 
-  canvasTop: "#f6f5fb",
-  canvasBottom: "#f6f5fb",
-  surface: "#FFFFFF",
+  surface: "#1a0e40",
+  /** Brand purple panel for the lead forms. */
+  feature: "#3a1fb0",
 
-  ink: "#241454",
-  inkSoft: "#4a3f78",
-  muted: "#6f6790",
-  line: "#e3e0ee",
-  lineSoft: "#efedf5",
+  ink: "#ffffff",
+  inkSoft: "rgba(255, 255, 255, 0.8)",
+  muted: "rgba(236, 233, 249, 0.72)",
+  line: "rgba(255, 255, 255, 0.18)",
+  lineSoft: "rgba(255, 255, 255, 0.1)",
 
-  success: "#16A34A",
-  successSoft: "#DCFCE7",
-  amber: "#B45309",
-  amberSoft: "#FEF3C7",
-  danger: "#B91C1C",
+  success: "#86efac",
+  successSoft: "rgba(34, 197, 94, 0.18)",
+  amber: "#fcd34d",
+  amberSoft: "rgba(245, 158, 11, 0.18)",
+  danger: "#fca5a5",
+  dangerSoft: "rgba(239, 68, 68, 0.2)",
 
-  radiusCard: 4,
-  radiusOption: 3,
-  radiusBtn: 2,
-  shadow: "0 18px 40px rgba(36, 20, 84, 0.10)",
-  shadowSoft: "0 1px 0 rgba(36, 20, 84, 0.06)",
+  radiusCard: 16,
+  radiusOption: 12,
+  radiusBtn: 0,
+  shadow: "0 0 0 1px rgba(255, 255, 255, 0.12)",
 
-  font: "var(--font-hanken-grotesk), system-ui, sans-serif",
-  headingFont: "var(--font-space-grotesk), sans-serif",
+  font: "var(--font-plus-jakarta), system-ui, sans-serif",
 } as const;
-
-// Chip colors cycled across options so each card reads distinctly.
-export const CHIPS = [
-  { bg: "#ece9f9", fg: "#3a1fb0" }, // brand purple
-  { bg: "#f9f8d0", fg: "#6b6600" }, // brand yellow (darkened text for contrast)
-  { bg: "#DBEAFE", fg: "#1D4ED8" }, // blue
-  { bg: "#DCFCE7", fg: "#15803D" }, // green
-  { bg: "#D1FAE5", fg: "#047857" }, // teal
-  { bg: "#FFEDD5", fg: "#C2410C" }, // orange
-  { bg: "#FCE7F3", fg: "#BE185D" }, // pink
-  { bg: "#FEF3C7", fg: "#B45309" }, // amber
-] as const;
-
-export function chipFor(i: number) {
-  return CHIPS[i % CHIPS.length];
-}
