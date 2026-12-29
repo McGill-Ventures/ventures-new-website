@@ -1,9 +1,20 @@
+import type { ReactNode } from "react";
+
+export type NavLink = { href: string; label: string };
+
 export interface NavigationProps {
   currentPage?: string;
   /** The page opens on a light hero, so the nav starts light before it can measure. */
   lightHero?: boolean;
   /** Keeps the bar off screen until the page scrolls, for a hero that opens on its own wordmark. */
   hideAtTop?: boolean;
+  /** Replaces the McGill Ventures wordmark, for a section with its own name. */
+  brand?: { href: string; mark: ReactNode };
+  /** Links in the bar. */
+  links?: NavLink[];
+  /** Links in the phone menu. */
+  menuLinks?: NavLink[];
+  contactHref?: string;
 }
 
 export interface TeamMember {

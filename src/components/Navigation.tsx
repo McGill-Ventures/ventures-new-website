@@ -4,11 +4,9 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { NavigationProps } from "@/types";
+import { NavigationProps, NavLink } from "@/types";
 import { Icon } from "@/components/ui";
 import { syncNav } from "@/lib/navSync";
-
-type NavLink = { href: string; label: string };
 
 const SITE_LINKS: NavLink[] = [
   { href: "/about", label: "About Us" },
@@ -34,7 +32,15 @@ const GLASS_DARK =
 const ROLL =
   "block transition-transform duration-[260ms] ease-[cubic-bezier(.6,0,.2,1)] motion-reduce:transition-none";
 
-export default function Navigation({ currentPage, lightHero, hideAtTop }: NavigationProps) {
+export default function Navigation({
+  currentPage,
+  lightHero,
+  hideAtTop,
+  brand,
+  links = SITE_LINKS,
+  menuLinks = DRAWER_LINKS,
+  contactHref = "/contact",
+}: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -57,10 +63,13 @@ export default function Navigation({ currentPage, lightHero, hideAtTop }: Naviga
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onDesktop);
+    // Back and Forward can change the page without unmounting a layout's menu.
+    window.addEventListener("popstate", closeMobileMenu);
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onDesktop);
+      window.removeEventListener("popstate", closeMobileMenu);
     };
   }, [isMobileMenuOpen, dismissMobileMenu, closeMobileMenu]);
 
@@ -99,35 +108,39 @@ export default function Navigation({ currentPage, lightHero, hideAtTop }: Naviga
             )}
           >
             <Link
-              href="/"
+              href={brand?.href ?? "/"}
               onClick={closeMobileMenu}
               className="relative flex shrink-0 items-center transition-transform duration-300 hover:scale-[1.03]"
             >
-              <Image
-                src="/logos/main_logo_wordmark.png"
-                alt="McGill Ventures"
-                width={2576}
-                height={302}
-                // shrink-0: without it flex compresses the wordmark to absorb overflow
-                className="h-5 w-auto shrink-0 object-contain transition-opacity duration-500 ease-out group-data-on-dark/nav:opacity-0 max-md:transition-none xl:h-6"
-                sizes="210px"
-                priority
-              />
-              {/* Same file inverted to white, cross-faded instead of animating the
-                  filter, which passes through grey. */}
-              <Image
-                src="/logos/main_logo_wordmark.png"
-                alt=""
-                aria-hidden
-                width={2576}
-                height={302}
-                className="absolute inset-0 size-full object-contain opacity-0 brightness-0 invert transition-opacity duration-500 ease-out group-data-on-dark/nav:opacity-100 max-md:transition-none"
-                sizes="210px"
-              />
+              {brand?.mark ?? (
+                <>
+                  <Image
+                    src="/logos/main_logo_wordmark.png"
+                    alt="McGill Ventures"
+                    width={2576}
+                    height={302}
+                    // shrink-0: without it flex compresses the wordmark to absorb overflow
+                    className="h-5 w-auto shrink-0 object-contain transition-opacity duration-500 ease-out group-data-on-dark/nav:opacity-0 max-md:transition-none xl:h-6"
+                    sizes="210px"
+                    priority
+                  />
+                  {/* Same file inverted to white, cross-faded instead of animating the
+                      filter, which passes through grey. */}
+                  <Image
+                    src="/logos/main_logo_wordmark.png"
+                    alt=""
+                    aria-hidden
+                    width={2576}
+                    height={302}
+                    className="absolute inset-0 size-full object-contain opacity-0 brightness-0 invert transition-opacity duration-500 ease-out group-data-on-dark/nav:opacity-100 max-md:transition-none"
+                    sizes="210px"
+                  />
+                </>
+              )}
             </Link>
 
             <div className="hidden items-center gap-4 lg:flex xl:gap-6">
-              {SITE_LINKS.map(({ href, label }) => {
+              {links.map(({ href, label }) => {
                 const isActive = currentPage === href;
                 return (
                   <Link
@@ -168,7 +181,7 @@ export default function Navigation({ currentPage, lightHero, hideAtTop }: Naviga
             </div>
 
             <Link
-              href="/contact"
+              href={contactHref}
               aria-current={currentPage === "/contact" ? "page" : undefined}
               className={cn(
                 "hidden h-10 items-center rounded-xl bg-purple-700 px-5 font-heading text-base font-semibold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(88,28,135,0.8)] transition-[background-color,color,box-shadow] duration-300 hover:bg-purple-800 lg:flex",
@@ -204,7 +217,7 @@ export default function Navigation({ currentPage, lightHero, hideAtTop }: Naviga
               isMobileMenuOpen ? "opacity-100" : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"
             )}
           >
-            {DRAWER_LINKS.map(({ href, label }) => {
+            {menuLinks.map(({ href, label }) => {
               const isActive = currentPage === href;
               return (
                 <Link
