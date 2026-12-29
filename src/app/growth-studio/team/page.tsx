@@ -139,7 +139,7 @@ export default function TeamPage() {
           <div className="gs-card-pad" style={{ background: 'var(--purple,#3a1fb0)', borderRadius: '20px', padding: '64px 56px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '32px' }}>
             <div style={{ maxWidth: '620px' }}>
               <p style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', letterSpacing: '.16em', fontSize: '13px', fontWeight: '700', color: 'var(--yellow,#f3f13a)', margin: '0 0 14px' }}>WANT TO JOIN US?</p>
-              <h2 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: 'clamp(28px,3.4vw,40px)', lineHeight: '1.05', letterSpacing: '-.02em', color: '#fff', margin: '0' }}>We&apos;re recruiting consultants interested in making big impacts on early startups.</h2>
+              <h2 style={{ fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: 'clamp(28px,3.4vw,40px)', lineHeight: '1.05', letterSpacing: '-.02em', color: '#fff', margin: '0' }}>We&apos;re not recruiting right now, but we&apos;d love to hear from students interested in making big impacts on early startups.</h2>
             </div>
             <a href="/growth-studio/careers" data-hover={`{"transform":"translateY(-2px)","boxShadow":"0 10px 26px rgba(0,0,0,.28)"}`} style={{ flex: 'none', textDecoration: 'none', background: 'var(--yellow,#f3f13a)', color: 'var(--purple,#3a1fb0)', fontFamily: 'var(--font-space-grotesk),sans-serif', fontWeight: '700', fontSize: '16px', padding: '16px 30px', borderRadius: '2px', transition: 'transform .18s ease,box-shadow .18s ease', display: 'inline-block' }}>Learn more here →</a>
           </div>
